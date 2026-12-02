@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TezTelfon Luxury — Platinum Edition</title>
+  <link rel="stylesheet" href="./main.css">
+</head>
+<body class="platinum-theme">
+
+  <div id="authScreen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="badge-pill">PLATINUM MOBILE ECOSYSTEM</span>
+        <h1>Tez<span>Telfon</span></h1>
+        <p>Rang tanlash imkoniyati va so'mda hisob-kitob</p>
+      </div>
+      
+      <form id="entryLoginForm" onsubmit="handleEntryLogin(event)">
+        <div class="input-box">
+          <label>Foydalanuvchi nomi</label>
+          <input type="text" id="entryUser" placeholder="admin" required>
+        </div>
+        <div class="input-box">
+          <label>Maxfiy parol</label>
+          <input type="password" id="entryPass" placeholder="••••" required>
+        </div>
+        <div class="auth-hint">
+          <span>Demo kirish: <b>admin</b> / <b>1234</b></span>
+        </div>
+        <button type="submit" class="btn-primary full">Tizimga Kirish</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="mainApp" style="display: none;">
+    <header class="app-header">
+      <div class="container nav-container">
+        <div class="brand-logo" onclick="switchView('market')">
+          TezTelfon <span>Platinum</span>
+        </div>
+
+        <nav class="app-nav">
+          <button onclick="switchView('market')" class="nav-btn active" id="navMarket">Katalog</button>
+          <button onclick="switchView('tradein')" class="nav-btn" id="navTradein">Trade-In</button>
+          <button onclick="switchView('imei')" class="nav-btn" id="navImei">UZIMEI</button>
+          <button onclick="switchView('sell')" class="nav-btn" id="navSell">Sotish</button>
+          <button onclick="switchView('crm')" class="nav-btn" id="navCrm">CRM & Moliya</button>
+        </nav>
+
+        <div class="header-actions">
+          <button class="btn-cart" onclick="openCartModal()">🛒 Savat (<span id="cartCount">0</span>)</button>
+          <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Mavzu">🌙</button>
+          <button class="icon-btn" onclick="logoutSystem()" title="Chiqish">🚪</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="marketView" class="view-section">
+      <section class="container hero-container">
+        <div class="hero-box">
+          <div class="hero-content">
+            <span class="badge-pill">Yangi Avlod Dizayn</span>
+            <h1>Mukammal Tanlov va Ranglar Jilosi</h1>
+            <p>O'zingizga yoqqan modelni tanlang, istalgan rangdagi korpusga buyurtma bering va barchasini so'mda xarid qiling.</p>
+            <div class="hero-actions">
+              <button class="btn-primary" onclick="scrollToCatalog()">Katalogni Ko'rish</button>
+              <button class="btn-secondary" onclick="switchView('tradein')">Trade-In Kalkulyator</button>
+            </div>
+          </div>
+          <div class="hero-img">
+            <img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-pro-max.jpg" alt="Flagship">
+          </div>
+        </div>
+      </section>
+
+      <section class="container section-block" id="catalogAnchor">
+        <div class="catalog-header">
+          <div>
+            <h2>Smartfonlar & Aksessuarlar</h2>
+            <p>Barcha mahsulotlar uchun rang tanlash imkoniyati mavjud</p>
+          </div>
+          <div class="catalog-filters">
+            <input type="text" id="marketSearch" class="search-input" placeholder="Modelni qidirish..." oninput="resetAndFilter()">
+            <select id="priceSort" class="select-input" onchange="resetAndFilter()">
+              <option value="default">Saralash: Barchasi</option>
+              <option value="asc">Narx: Arzondan qimmatga</option>
+              <option value="desc">Narx: Qimmatdan arzonga</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="category-tabs">
+          <button class="cat-chip active" onclick="setCategory('all', this)">Barchasi (<span id="totalItemsBadge">0</span>)</button>
+          <button class="cat-chip" onclick="setCategory('apple', this)">iPhone</button>
+          <button class="cat-chip" onclick="setCategory('samsung', this)">Samsung</button>
+          <button class="cat-chip" onclick="setCategory('xiaomi', this)">Redmi / POCO</button>
+          <button class="cat-chip" onclick="setCategory('other', this)">Pixel / Honor</button>
+          <button class="cat-chip" onclick="setCategory('accessory', this)">Aksessuarlar</button>
+        </div>
+
+        <div class="products-grid" id="marketGrid"></div>
+        <div class="pagination-bar" id="paginationBar"></div>
+      </section>
+    </div>
+
+    <div id="tradeinView" class="view-section" style="display: none;">
+      <section class="container section-block">
+        <div class="panel-box max-900">
+          <h2>Trade-In Almashtirish Markazi</h2>
+          <p style="color:var(--text-muted); margin-bottom:20px;">Eski telefoningizni topshiring va yangisiga ega bo'ling.</p>
+          <div class="split-2">
+            <div class="sub-card">
+              <h3>1. Eski Qurilmangiz</h3>
+              <div class="input-box">
+                <label>Model</label>
+                <select id="oldPhoneSelect" onchange="calculateTradeIn()">
+                  <option value="350000">iPhone 7 / 8</option>
+                  <option value="650000">iPhone X / XR / XS</option>
+                  <option value="950000">iPhone 11 / 11 Pro</option>
+                  <option value="1300000">iPhone 12 / 12 Pro</option>
+                  <option value="1600000">iPhone 13 / 13 Pro</option>
+                  <option value="2000000">iPhone 14 / 14 Pro</option>
+                  <option value="2500000">iPhone 15 / 15 Pro</option>
+                  <option value="3000000">iPhone 16 / 17</option>
+                </select>
+              </div>
+              <div class="input-box">
+                <label>Holati</label>
+                <select id="oldConditionSelect" onchange="calculateTradeIn()">
+                  <option value="1">Ideal (100%)</option>
+                  <option value="0.85">Yaxshi (85%)</option>
+                  <option value="0.7">O'rtacha (70%)</option>
+                </select>
+              </div>
+              <div class="calc-result">Baholandi: <b id="oldPhoneValue">0 so'm</b></div>
+            </div>
+
+            <div class="sub-card">
+              <h3>2. Yangi Tanlov</h3>
+              <div class="input-box">
+                <label>Modelni tanlang</label>
+                <select id="targetPhoneSelect" onchange="calculateTradeIn()"></select>
+              </div>
+              <div class="calc-result accent-result">Qo'shimcha to'lov: <b id="tradeInDiff">0 so'm</b></div>
+              <button class="btn-primary full" style="margin-top:16px;" onclick="submitTradeIn()">Ariza Yuborish</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="imeiView" class="view-section" style="display: none;">
+      <section class="container section-block">
+        <div class="panel-box max-600">
+          <h2>UZIMEI Tekshiruv</h2>
+          <p style="color:var(--text-muted); margin-bottom:20px;">15 xonali IMEI kodini kiriting.</p>
+          <div class="input-box"><input type="text" id="imeiCheckInput" maxlength="15" placeholder="356789012345678"></div>
+          <button class="btn-primary full" onclick="runImeiCheck()">Tekshirish</button>
+          <div id="imeiCheckResult" style="margin-top:20px;"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="sellView" class="view-section" style="display: none;">
+      <section class="container section-block">
+        <div class="panel-box max-600">
+          <h2>Telefoningizni Soting</h2>
+          <form onsubmit="handlePublicSell(event)">
+            <div class="input-box"><label>Ismingiz</label><input type="text" id="sellerName" required></div>
+            <div class="input-box"><label>Telefon raqam</label><input type="tel" id="sellerPhone" placeholder="+998..." required></div>
+            <div class="input-box"><label>Model</label><input type="text" id="sellerModel" placeholder="iPhone 14 Pro" required></div>
+            <div class="input-box"><label>IMEI</label><input type="text" id="sellerImei" maxlength="15" required></div>
+            <div class="input-box"><label>Holati</label><input type="text" id="sellerCondition" placeholder="Batareya 90%" required></div>
+            <button type="submit" class="btn-primary full">Yuborish</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <div id="crmView" class="view-section" style="display: none;">
+      <div class="container crm-layout">
+        <aside class="crm-sidebar">
+          <h3>CRM & Moliya</h3>
+          <button onclick="setCrmTab('stats', this)" class="crm-tab-btn active">Statistika & Foyda</button>
+          <button onclick="setCrmTab('inventory', this)" class="crm-tab-btn">Ombor Boshqaruvi</button>
+          <button onclick="setCrmTab('leads', this)" class="crm-tab-btn">Mijoz Arizalari</button>
+          <button onclick="setCrmTab('orders', this)" class="crm-tab-btn">Sotuvlar Tarixi</button>
+          <button onclick="setCrmTab('verification', this)" class="crm-tab-btn">Xavfsizlik Checklist</button>
+        </aside>
+
+        <main class="crm-content">
+          <div id="tabStats" class="crm-pane">
+            <h2>Moliya va Sof Foyda</h2>
+            <div class="kpi-grid">
+              <div class="kpi-box"><span>Jami Tovar</span><h3 id="statTotalPhones">0</h3></div>
+              <div class="kpi-box"><span>Tannarx</span><h3 id="statCostValue">0 so'm</h3></div>
+              <div class="kpi-box"><span>Sotuv Qiymati</span><h3 id="statValue">0 so'm</h3></div>
+              <div class="kpi-box profit-kpi"><span>Sof Foyda</span><h3 id="statExpectedProfit">0 so'm</h3></div>
+            </div>
+          </div>
+
+          <div id="tabInventory" class="crm-pane" style="display:none;">
+            <div class="flex-between" style="margin-bottom:16px;">
+              <h2>Ombor</h2>
+              <button class="btn-primary" onclick="openModal('addModal')">+ Yangi Tovar</button>
+            </div>
+            <div class="input-box"><input type="text" id="crmSearchInput" placeholder="Qidirish..." oninput="renderInventory()"></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Nomi</th><th>Kelish</th><th>Sotuv</th><th>Foyda</th><th>Amal</th></tr></thead>
+                <tbody id="inventoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tabLeads" class="crm-pane" style="display:none;">
+            <h2>Arizalar</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Mijoz</th><th>Telefon</th><th>Model</th><th>IMEI</th><th>Amal</th></tr></thead>
+                <tbody id="leadsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tabOrders" class="crm-pane" style="display:none;">
+            <h2>Sotuvlar</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Chek</th><th>Xaridor</th><th>Tovar</th><th>Summa</th><th>Foyda</th><th>Sana</th></tr></thead>
+                <tbody id="ordersBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tabVerification" class="crm-pane" style="display:none;">
+            <h2>Xavfsizlik Checklist</h2>
+            <div id="checklistContainer"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div id="detailModal" class="modal-backdrop" style="display:none;">
+    <div class="modal-box">
+      <div class="flex-between" style="margin-bottom:16px;">
+        <h3 id="detailName">Mahsulot</h3>
+        <button class="close-btn" onclick="closeModal('detailModal')">&times;</button>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-img-box">
+          <img id="detailImg" src="" alt="">
+        </div>
+        <div class="detail-info">
+          <div class="detail-price" id="detailPrice">0 so'm</div>
+          <p id="detailDesc" class="detail-desc"></p>
+          
+          <div class="color-picker-section">
+            <label>Korpus rangini tanlang:</label>
+            <div class="color-options" id="detailColorOptions"></div>
+          </div>
+
+          <div class="specs-box" id="detailSpecs"></div>
+          <button class="btn-primary full" style="margin-top:20px;" id="detailAddCartBtn">Savatga Qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cartModal" class="modal-backdrop" style="display:none;">
+    <div class="modal-box max-450">
+      <div class="flex-between" style="margin-bottom:16px;">
+        <h3>Savatcha</h3>
+        <button class="close-btn" onclick="closeModal('cartModal')">&times;</button>
+      </div>
+      <div id="cartItemsList" class="cart-scroll"></div>
+      <div class="promo-box">
+        <input type="text" id="promoInput" placeholder="Promo-kod (TEZ2026)">
+        <button class="btn-secondary" onclick="applyPromo()">Qo'llash</button>
+      </div>
+      <div class="flex-between total-row">
+        <span>Jami:</span>
+        <b id="cartTotalPrice" style="color:var(--accent);">0 so'm</b>
+      </div>
+      <div class="input-box" style="margin-top:12px;"><input type="text" id="buyerName" placeholder="Ism-familiyangiz"></div>
+      <div class="input-box"><input type="tel" id="buyerPhone" placeholder="+998..."></div>
+      <button class="btn-primary full" onclick="checkoutOrder()">Buyurtmani Tasdiqlash</button>
+    </div>
+  </div>
+
+  <div id="addModal" class="modal-backdrop" style="display:none;">
+    <div class="modal-box max-450">
+      <div class="flex-between" style="margin-bottom:16px;">
+        <h3>Tovar Qo'shish</h3>
+        <button class="close-btn" onclick="closeModal('addModal')">&times;</button>
+      </div>
+      <form onsubmit="saveNewPhone(event)">
+        <div class="input-box"><input type="text" id="addName" placeholder="Model nomi" required></div>
+        <div class="input-box">
+          <select id="addBrand">
+            <option value="apple">Apple</option>
+            <option value="samsung">Samsung</option>
+            <option value="xiaomi">Xiaomi</option>
+            <option value="other">Boshqa</option>
+            <option value="accessory">Aksessuar</option>
+          </select>
+        </div>
+        <div class="split-2" style="gap:10px;">
+          <div class="input-box"><input type="number" id="addCostPrice" placeholder="Kelish (so'm)" oninput="previewAddProfit()" required></div>
+          <div class="input-box"><input type="number" id="addPrice" placeholder="Sotuv (so'm)" oninput="previewAddProfit()" required></div>
+        </div>
+        <div id="addProfitPreview" class="profit-preview">Sof foyda: 0 so'm</div>
+        <div class="input-box"><input type="text" id="addBattery" placeholder="Holati" required></div>
+        <div class="input-box"><input type="text" id="addImei" placeholder="IMEI" required></div>
+        <div class="input-box"><input type="text" id="addImage" placeholder="Rasm URL" required></div>
+        <button type="submit" class="btn-primary full">Saqlash</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="receiptModal" class="modal-backdrop" style="display:none;">
+    <div class="modal-box max-450 receipt-box" id="printableReceipt">
+      <div style="text-align:center; margin-bottom:12px;">
+        <h2>TEZTELFON PLATINUM</h2>
+        <p>Rasmiy Chek & Kafolat</p>
+      </div>
+      <div id="receiptContent"></div>
+      <button class="btn-primary full" style="margin-top:16px;" onclick="closeModal('receiptModal')">Yopish</button>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
